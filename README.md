@@ -24,7 +24,7 @@ Try this six-well example in a blank note.
 
 Plate data lives in a fenced `wellplate` JSON block in the note. Without the plugin, the JSON remains readable. This plugin makes no network requests, sends no telemetry and requires no AI services. Your own sync or sharing settings apply to the note.
 
-For manual installation, download `main.js`, `manifest.json` and `styles.css` from the same release into `.obsidian/plugins/lab-wellplate/` inside the vault. Reload Obsidian and enable 实验孔板 in Community plugins. The JavaScript file is the source and runs directly without a build step. Tested on macOS. Mobile behavior is unverified.
+For manual installation, download `main.js`, `manifest.json` and `styles.css` from the same release into `.obsidian/plugins/lab-wellplate/` inside the vault. Reload Obsidian and enable Lab Wellplate in Community plugins. The JavaScript file is the source and runs directly without a build step. Tested on macOS. Mobile behavior is unverified.
 
 ## Credits
 
