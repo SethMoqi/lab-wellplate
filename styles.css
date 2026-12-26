@@ -1,0 +1,117 @@
+.modal.wp-modal {width:min(1100px,95vw);max-width:95vw}
+.wp-modal .wp-title,.wp-modal .wp-input {width:100%;font:inherit}
+.wp-modal .wp-input {resize:vertical;min-height:4em;padding:10px}
+.wp-tip {color:var(--text-muted);font-size:var(--font-ui-small)}
+.wp-board {border:1px solid var(--background-modifier-border);border-radius:14px;padding:0 14px 14px;background:var(--background-primary);margin:12px 0}
+.wp-bar {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0;font-size:var(--font-ui-small);overflow-wrap:anywhere}
+.wp-bar .wp-cancel {margin-left:auto}
+.wp-scroll {
+  overflow:auto;
+  max-height:48vh;
+  padding:3px 2px 8px;
+  --wp-tray:color-mix(in srgb,var(--background-primary) 94%,#687789);
+  --wp-edge:color-mix(in srgb,var(--background-primary) 63%,#728093);
+  --wp-sheen:rgba(255,255,255,.75);
+}
+.theme-dark .wp-scroll {--wp-sheen:rgba(255,255,255,.18)}
+.wp-board .wp-scroll {max-height:none}
+.wp-grid {
+  display:grid;
+  box-sizing:border-box;
+  width:100%;
+  min-width:min-content;
+  max-width:var(--plate-width);
+  margin:auto;
+  grid-template-columns:34px repeat(var(--cols),minmax(var(--well-min),1fr));
+  grid-template-rows:24px;
+  gap:7px;
+  padding:9px 19px 19px 9px;
+  position:relative;
+  isolation:isolate;
+  user-select:none;
+}
+/* Two complete silhouettes, with a 1px inset normal to the diagonal. */
+.wp-grid::before,.wp-grid::after {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:0;
+  z-index:-2;
+  --cut:31px;
+  corner-shape:round;
+  border-radius:0 13px 13px 13px;
+  background:var(--wp-edge);
+  clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 var(--cut));
+  clip-path:shape(from 0 calc(var(--cut) + 5px),
+    curve to 3px calc(var(--cut) - 3px) with 0 var(--cut),
+    line to calc(var(--cut) - 3px) 3px,
+    curve to calc(var(--cut) + 5px) 0 with var(--cut) 0,
+    hline to 100%, vline to 100%, hline to 0, close);
+}
+.wp-grid::after {
+  inset:1px;
+  z-index:-1;
+  --cut:30.414px;
+  border-radius:0 12px 12px 12px;
+  background:var(--wp-tray);
+}
+.wp-grid .wp-head,.wp-grid .wp-cell {
+  display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;min-width:0;min-height:0;width:100%;height:auto;
+  padding:0;box-shadow:none;line-height:1.2;text-align:center;
+  color:var(--text-normal);font-weight:550;background:transparent;border:0;
+}
+.wp-grid .wp-head {
+  font-size:12px;font-weight:650;color:var(--text-muted);
+  border-radius:6px;position:sticky;z-index:1;
+}
+.wp-grid .wp-col {top:0;background:var(--wp-tray)}
+.wp-grid .wp-row {left:0;background:var(--wp-tray)}
+.wp-grid .wp-cell {
+  --wp-liquid:var(--background-primary);
+  container-type:inline-size;
+  aspect-ratio:1 / 1;
+  align-self:center;
+  border-radius:50%;
+  border:1px solid var(--wp-edge);
+  background:var(--wp-liquid);
+  box-shadow:0 1px 1px var(--wp-sheen),0 -1px 1px #1c344222,
+             inset 0 0 0 2px var(--wp-sheen),inset 0 0 0 3px var(--wp-edge),
+             inset 0 3px 6px #203f561c;
+  overflow:hidden;
+}
+.wp-grid .wp-label {
+  width:76%;white-space:pre-wrap;text-wrap:balance;overflow-wrap:anywhere;pointer-events:none;
+  font-size:clamp(10px,19cqi,16px);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+}
+@container (min-width:75px){.wp-grid .wp-label{-webkit-line-clamp:3}}
+.wp-grid .wp-filled {
+  --wp-liquid:color-mix(in srgb,var(--wp-tone) 27%,var(--background-primary));
+  color:color-mix(in srgb,var(--wp-tone) 32%,var(--text-normal));
+  border-color:color-mix(in srgb,var(--wp-tone) 50%,var(--background-primary));
+  box-shadow:inset 0 0 0 2px var(--background-primary),inset 0 0 0 3px color-mix(in srgb,var(--wp-tone) 36%,transparent);
+}
+.wp-grid .wp-label.wp-long {font-size:clamp(10px,12cqi,15px);line-height:1.3}
+.wp-grid .wp-head {background:var(--wp-tray) !important;box-shadow:none !important}
+.wp-board .wp-tip {background:transparent;border:none;font-variant-numeric:tabular-nums}
+.wp-grid .wp-cell.wp-filled:hover {
+  background:var(--wp-liquid)
+}
+.wp-grid button:hover {cursor:pointer;outline:1px solid var(--interactive-accent)}
+.wp-grid button[aria-pressed=true] {outline:2px solid var(--interactive-accent);outline-offset:1px}
+@media print {
+  .wp-board button{display:none}
+  .wp-board .wp-grid{grid-template-columns:20px repeat(var(--cols),minmax(0,1fr));gap:4px;min-width:0;print-color-adjust:exact}
+  .wp-board .wp-label{font-size:9px}
+  .wp-board{break-inside:avoid}
+}
+/* Keep the wells circular even under themes using squircle buttons. */
+.wp-grid .wp-cell {corner-shape:round !important;border-radius:50% !important}
+.wp-modal .wp-grid {max-width:min(var(--plate-width),calc(72vh - 40px))}
+.wp-modal .wp-grid[aria-label="96 孔板"] {
+  gap:5px;--well-min:36px !important;
+  padding:7px 13px 13px 7px;
+  max-width:min(900px,calc(72vh - 30px));
+}
+.wp-modal .wp-grid[aria-label="96 孔板"] .wp-label{font-size:clamp(9px,21cqi,14px)}
