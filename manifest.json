@@ -1,0 +1,9 @@
+{
+  "id": "lab-wellplate",
+  "name": "实验孔板",
+  "version": "1.1.2",
+  "minAppVersion": "1.5.0",
+  "description": "Create and edit lab well plates in notes, fill multiple wells at once, and paste ranges from spreadsheets. Chinese interface.",
+  "author": "Moqi Gui & ChatGPT",
+  "isDesktopOnly": false
+}
