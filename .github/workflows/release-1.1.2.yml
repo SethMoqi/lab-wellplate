@@ -1,0 +1,22 @@
+name: Publish Lab Wellplate 1.1.2
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-1.1.2.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate and publish the three Obsidian assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          node --check main.js
+          node -e 'const m=require("./manifest.json"); if(m.id!=="lab-wellplate" || m.version!=="1.1.2") process.exit(1)'
+          gh release create 1.1.2 main.js manifest.json styles.css --target "$GITHUB_SHA" --title "实验孔板 1.1.2" --notes "Record 6, 12, 24, 48 and 96-well plates with batch editing and spreadsheet paste. Chinese interface. By Moqi Gui & ChatGPT."
